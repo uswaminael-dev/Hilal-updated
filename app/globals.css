@@ -1,0 +1,184 @@
+@import "tailwindcss";
+
+/* ============================================================
+   HILAL — Design Tokens
+   A dual-calendar system: night sky, moonlight, aurora, gold.
+   ============================================================ */
+
+:root {
+  /* --- Light mode (warm cream) --- */
+  --background: #faf6ef;
+  --surface: #ffffff;
+  --surface-elevated: #fffdf9;
+  --surface-glass: rgba(255, 255, 255, 0.6);
+  --border: rgba(11, 14, 26, 0.08);
+  --border-strong: rgba(11, 14, 26, 0.14);
+  --text-primary: #1a1f2e;
+  --text-muted: #5b6472;
+  --text-faint: #64707d;
+
+  --accent-gold: #b8860b;
+  --accent-emerald: #059669;
+  --accent-violet: #7c6ae8;
+  --accent-teal: #0d9488;
+  --accent-rose: #c2517e;
+
+  --aurora-a: #0d9488;
+  --aurora-b: #7c6ae8;
+  --aurora-c: #b8860b;
+
+  --shadow-color: 220 40% 20%;
+  --radius: 1rem;
+
+  /* Default active accent = gold; overridden below per data-accent value */
+  --accent-active: var(--accent-gold);
+}
+
+/* User-selectable accent color (Settings > Appearance). Falls back to
+   gold when no data-accent attribute is set. Referencing var(--accent-*)
+   here (rather than a fixed hex) means the accent still adapts
+   correctly between light and dark mode. */
+[data-accent="gold"] { --accent-active: var(--accent-gold); }
+[data-accent="emerald"] { --accent-active: var(--accent-emerald); }
+[data-accent="violet"] { --accent-active: var(--accent-violet); }
+[data-accent="teal"] { --accent-active: var(--accent-teal); }
+[data-accent="rose"] { --accent-active: var(--accent-rose); }
+
+.dark {
+  /* --- Dark mode (night sky / moonlight) --- */
+  --background: #0b0e1a;
+  --surface: #12172a;
+  --surface-elevated: #1a2036;
+  --surface-glass: rgba(26, 32, 54, 0.55);
+  --border: rgba(244, 241, 234, 0.08);
+  --border-strong: rgba(244, 241, 234, 0.16);
+  --text-primary: #f4f1ea;
+  --text-muted: #8b92a8;
+  --text-faint: #7b8496;
+
+  --accent-gold: #d4af37;
+  --accent-emerald: #34d399;
+  --accent-violet: #8b7cf6;
+  --accent-teal: #2dd4bf;
+  --accent-rose: #e07a9e;
+
+  --aurora-a: #2dd4bf;
+  --aurora-b: #8b7cf6;
+  --aurora-c: #d4af37;
+
+  --shadow-color: 230 60% 3%;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-elevated: var(--surface-elevated);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-text-primary: var(--text-primary);
+  --color-text-muted: var(--text-muted);
+  --color-text-faint: var(--text-faint);
+
+  --color-gold: var(--accent-gold);
+  --color-emerald: var(--accent-emerald);
+  --color-violet: var(--accent-violet);
+  --color-teal: var(--accent-teal);
+  --color-rose: var(--accent-rose);
+  --color-accent: var(--accent-active);
+  /* Fixed (not theme-varying) text color for content sitting on top of
+     an accent-colored fill — buttons, selected-day highlights, etc.
+     Deliberately NOT var(--background): that resolves to near-white in
+     light mode, which fails WCAG AA contrast (as low as 3.02:1) against
+     every one of the 5 selectable accent colors at their light-mode
+     values. Plain black clears 4.5:1 against all of them in both themes. */
+  --color-on-accent: #000000;
+
+  --font-display: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --font-arabic: var(--font-arabic);
+
+  --radius-lg: var(--radius);
+  --radius-md: calc(var(--radius) - 0.25rem);
+  --radius-sm: calc(var(--radius) - 0.5rem);
+}
+
+* {
+  border-color: var(--color-border);
+}
+
+html {
+  color-scheme: light;
+}
+
+html.dark {
+  color-scheme: dark;
+}
+
+body {
+  background: var(--color-background);
+  color: var(--color-text-primary);
+  font-family: var(--font-display), ui-sans-serif, system-ui, sans-serif;
+  transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+/* Respect reduced motion globally as a hard fallback */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Glass surface utility */
+.glass {
+  background: var(--surface-glass);
+  backdrop-filter: blur(20px) saturate(150%);
+  -webkit-backdrop-filter: blur(20px) saturate(150%);
+  border: 1px solid var(--border);
+}
+
+/* Custom scrollbar, quiet and thin */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* Focus visibility — accessible, on-brand (follows the chosen accent, not browser default) */
+:focus-visible {
+  outline: 2px solid var(--accent-active);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Command palette (cmdk + Radix Dialog) entrance animation.
+   No tailwindcss-animate plugin installed, so this targets Radix's
+   data-state attribute directly with plain CSS keyframes. */
+@keyframes overlay-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes palette-fade-in {
+  from { opacity: 0; transform: translate(-50%, -12px) scale(0.96); }
+  to { opacity: 1; transform: translate(-50%, 0) scale(1); }
+}
+[cmdk-overlay][data-state="open"] {
+  animation: overlay-fade-in 0.15s ease-out;
+}
+[cmdk-dialog][data-state="open"] {
+  animation: palette-fade-in 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+}
+@media (prefers-reduced-motion: reduce) {
+  [cmdk-overlay][data-state="open"],
+  [cmdk-dialog][data-state="open"] {
+    animation: none;
+  }
+}

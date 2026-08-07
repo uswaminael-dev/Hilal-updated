@@ -1,0 +1,33 @@
+<svg width="512" height="512" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b0e1a" />
+      <stop offset="55%" stop-color="#151a30" />
+      <stop offset="100%" stop-color="#1a2036" />
+    </linearGradient>
+    <radialGradient id="glow" cx="68%" cy="32%" r="55%">
+      <stop offset="0%" stop-color="#2dd4bf" stop-opacity="0.35" />
+      <stop offset="100%" stop-color="#2dd4bf" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="moon" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f4d78c" />
+      <stop offset="100%" stop-color="#d4af37" />
+    </linearGradient>
+  </defs>
+
+  <!-- Full-bleed background, no rounded corners: the OS applies its own mask shape -->
+  <rect width="512" height="512" fill="url(#bg)" />
+  <rect width="512" height="512" fill="url(#glow)" />
+
+  <!-- Crescent kept within the ~80% safe zone (roughly 51-461px) that maskable icons require -->
+  <mask id="crescent-mask">
+    <rect width="512" height="512" fill="black" />
+    <circle cx="266" cy="256" r="92" fill="white" />
+    <circle cx="304" cy="228" r="80" fill="black" />
+  </mask>
+  <circle cx="266" cy="256" r="92" fill="url(#moon)" mask="url(#crescent-mask)" />
+
+  <circle cx="160" cy="180" r="3.5" fill="#f4f1ea" opacity="0.8" />
+  <circle cx="150" cy="320" r="2.5" fill="#f4f1ea" opacity="0.6" />
+  <circle cx="360" cy="340" r="3" fill="#f4f1ea" opacity="0.7" />
+</svg>
