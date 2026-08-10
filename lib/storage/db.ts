@@ -90,3 +90,13 @@ export async function putDayLog(log: DayLog): Promise<void> {
   const db = await getDB();
   await db.put("dayLogs", log);
 }
+
+/** Wipes every IndexedDB record. Used by the "reset all data" settings action — callers are responsible for confirming with the user first. */
+export async function clearAllData(): Promise<void> {
+  const db = await getDB();
+  await Promise.all([
+    db.clear("events"),
+    db.clear("habits"),
+    db.clear("dayLogs"),
+  ]);
+}

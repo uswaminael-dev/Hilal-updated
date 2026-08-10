@@ -79,8 +79,8 @@ export function DayProductivityPanel({ selectedDate }: DayProductivityPanelProps
             >
               <div className="pt-3 space-y-3">
                 <QuranMinutesTracker date={date} />
-                <GratitudeNotes key={dateKey} date={date} />
-                <ReflectionJournal key={dateKey} date={date} />
+                <GratitudeNotes key={`gratitude-${dateKey}`} date={date} />
+                <ReflectionJournal key={`journal-${dateKey}`} date={date} />
               </div>
             </motion.div>
           )}

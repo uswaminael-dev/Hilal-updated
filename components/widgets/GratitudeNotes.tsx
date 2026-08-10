@@ -12,11 +12,16 @@ interface GratitudeNotesProps {
 const SLOT_COUNT = 3;
 
 /**
- * Rendered with `key={dateKey}` by its parent (DayProductivityPanel),
- * so switching days remounts this component fresh rather than needing
- * a useEffect to resync local state — the idiomatic React way to
- * reset state when an identity changes, and it sidesteps the
- * cascading-render footgun of setState-in-effect entirely.
+ * Rendered with a `key` derived from the date by its parent
+ * (DayProductivityPanel), so switching days remounts this component
+ * fresh rather than needing a useEffect to resync local state — the
+ * idiomatic React way to reset state when an identity changes, and it
+ * sidesteps the cascading-render footgun of setState-in-effect
+ * entirely. The key is prefixed (not just the bare date) because
+ * ReflectionJournal sits right next to this component with the same
+ * date — React requires keys to be unique across *all* siblings, not
+ * just within one component type, so two bare `key={dateKey}` props
+ * on sibling elements collide even though they're different components.
  */
 export function GratitudeNotes({ date }: GratitudeNotesProps) {
   const dateKey = toDateKey(date);

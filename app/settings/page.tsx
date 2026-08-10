@@ -10,6 +10,7 @@ import { SegmentedControl } from "@/components/shared/SegmentedControl";
 import { FormInput, FormSelect } from "@/components/events/FormFields";
 import { SettingsRow, SettingsSectionTitle } from "@/components/settings/SettingsRow";
 import { AccentColorPicker } from "@/components/settings/AccentColorPicker";
+import { DataManagement } from "@/components/settings/DataManagement";
 import { HijriSourceToggle } from "@/components/shared/HijriSourceToggle";
 import { useSettingsStore } from "@/lib/stores/useSettingsStore";
 import { useLocationStore } from "@/lib/stores/useLocationStore";
@@ -292,6 +293,10 @@ export default function SettingsPage() {
               />
             </SettingsRow>
           </div>
+        </GlassCard>
+
+        <GlassCard elevated className="p-6 space-y-1 divide-y divide-border">
+          <DataManagement />
         </GlassCard>
       </div>
     </main>

@@ -9,8 +9,9 @@ interface ReflectionJournalProps {
 }
 
 /**
- * Rendered with `key={dateKey}` by its parent (DayProductivityPanel) —
- * see GratitudeNotes.tsx for why that replaces a useEffect resync.
+ * Rendered with a `key` derived from the date by its parent
+ * (DayProductivityPanel) — see GratitudeNotes.tsx for why that
+ * replaces a useEffect resync, and why the key is prefixed.
  */
 export function ReflectionJournal({ date }: ReflectionJournalProps) {
   const dateKey = toDateKey(date);
